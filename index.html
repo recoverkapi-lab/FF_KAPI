@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کاپیتان شاپ | فروشگاه جم فری فایر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b12',
+            surface: '#111624',
+            card: '#161c2e',
+            accent: '#ff6b00',
+            accentGlow: '#ff9a00',
+            cyanNeon: '#00e5ff',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #090b12;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .gaming-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(0, 229, 255, 0.12), transparent 42%),
+        linear-gradient(to bottom, #090b12, #0d1220 55%, #090b12);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(26, 34, 56, 0.88), rgba(14, 19, 34, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 22px 48px -18px rgba(255, 107, 0, 0.28);
+    }
+
+    .btn-fire {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff9900 100%);
+      box-shadow: 0 8px 22px -6px rgba(255, 107, 0, 0.55);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-fire:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-fire:active {
+      transform: translateY(1px);
+    }
+
+    .drawer-backdrop {
+      background: rgba(3, 5, 11, 0.74);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="gaming-bg min-h-screen antialiased selection:bg-orange-500/30 selection:text-orange-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 shadow-lg shadow-orange-500/30">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L3.5 9.2 12 22l8.5-12.8L12 2zm0 3.2l4.8 4H7.2L12 5.2zM6.4 11.2h11.2L12 19l-5.6-7.8z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-black tracking-wide text-white sm:text-lg">کاپیتان شاپ</h1>
+          <p class="text-xs text-slate-400">فروشگاه سریع جم و آیتم فری فایر • @FF_CAPTAIN</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button
+          id="accountBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20 sm:text-sm"
+        >
+          <span id="accountBtnLabel">حساب کاربری</span>
+        </button>
+
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/35 bg-purple-500/15 px-3 py-2 text-xs font-bold text-purple-200 transition hover:bg-purple-500/25 sm:text-sm"
+        >
+          پنل ادمین
+        </button>
+
+        <a
+          href="#support"
+          class="hidden rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-bold text-cyan-300 transition hover:bg-cyan-500/20 md:inline-flex"
+        >
+          پشتیبانی سروش پلاس
+        </a>
+
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-xl border border-orange-400/40 bg-orange-500/15 px-3.5 py-2 text-xs font-bold text-orange-200 transition hover:bg-orange-500/25 sm:text-sm"
+          aria-label="باز کردن سبد خرید"
+        >
+          <svg class="h-5 w-5 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>سبد خرید</span>
+          <span
+            id="cartCountBadge"
+            class="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[11px] font-black text-slate-950"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-l from-orange-500/15 via-slate-900/90 to-cyan-500/10 p-6 sm:p-10">
+      <div class="max-w-2xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-xs font-bold text-orange-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          تحویل سریع با UID • حساب اختصاصی هر کاربر
+        </div>
+        <h2 class="text-2xl font-black leading-tight text-white sm:text-4xl">
+          شارژ جم <span class="text-transparent bg-clip-text bg-gradient-to-l from-orange-400 to-amber-200">فری فایر</span> در کاپیتان شاپ
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+          پکیج‌های Level Up، جم، هفتگی و ماهانه را انتخاب کنید. پس از افزودن به سبد، هزینه را به کارت <strong id="heroCardDisplay" class="text-white">6219-8615-0085-0242 (𓊑بنام خدامرادی𓊑)</strong> واریز کرده و رسید را در سروش پلاس برای <strong class="text-orange-300">@FF_CAPTAIN</strong> ارسال نمایید. <strong class="text-rose-400">❌شات رسید فراموش نشه❌</strong>
+        </p>
+
+        <!-- Player UID Quick Input -->
+        <div class="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center">
+          <label for="playerUidInput" class="sr-only">شناسه کاربری UID</label>
+          <input
+            id="playerUidInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="شناسه کاربری (UID) اکانت فری فایر را وارد کنید..."
+            class="w-full rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-orange-400 sm:max-w-sm"
+          />
+          <button
+            id="saveUidBtn"
+            type="button"
+            class="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15"
+          >
+            ثبت UID
+          </button>
+        </div>
+        <p id="uidStatus" class="text-xs text-emerald-400 hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" id="categoryTabs">
+        <button data-category="all" class="category-btn rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-slate-950 sm:text-sm">همه پکیج‌ها</button>
+        <button data-category="gems" class="category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm">جم معمولی</button>
+        <button data-category="levelup" class="category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm">Level Up</button>
+        <button data-category="membership" class="category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm">هفتگی و ماهانه</button>
+      </div>
+      <span id="activeUserBanner" class="text-xs text-slate-400">حالت مهمان (سبد و UID محلی)</span>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="mx-auto max-w-7xl px-4 pt-2 pb-14 sm:px-6">
+    <div id="productsGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  </main>
+
+  <!-- Payment & Support Guide Section -->
+  <section id="support" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-lg font-black text-white sm:text-xl">مراحل تکمیل سفارش و پشتیبانی سروش پلاس</h3>
+          <p class="text-sm leading-relaxed text-amber-200/95">
+            بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.
+          </p>
+          <p id="supportCardInfo" class="text-xs leading-relaxed text-slate-300">
+            شماره کارت: <strong dir="ltr" class="text-white">6219-8615-0085-0242</strong> — <strong class="text-orange-300">𓊑بنام خدامرادی𓊑</strong> — آیدی پشتیبانی: <strong class="text-cyan-300">@FF_CAPTAIN</strong>
+          </p>
+          <p class="text-xs font-bold text-rose-400">
+            ❌شات رسید فراموش نشه❌
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            id="copyCardBtn"
+            type="button"
+            data-action="copy-card"
+            class="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15"
+          >
+            کپی شماره کارت (خدامرادی)
+          </button>
+          <a
+            href="https://splus.ir/FF_CAPTAIN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-fire inline-flex items-center justify-center rounded-2xl px-6 py-3 text-sm font-black text-slate-950"
+          >
+            ارسال رسید به سروش پلاس
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 rounded-2xl border border-orange-400/40 bg-slate-900/95 px-5 py-3 text-xs font-bold text-white shadow-2xl transition-all duration-300 sm:text-sm"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cartBackdrop" class="drawer-backdrop fixed inset-0 z-50 hidden"></div>
+
+  <!-- Cart Drawer -->
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 left-0 z-50 flex h-full w-full max-w-md -translate-x-full flex-col border-r border-white/10 bg-slate-950 shadow-2xl transition-transform duration-300"
+    aria-label="سبد خرید"
+  >
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2">
+        <h2 class="text-base font-black text-white">سبد خرید کاپیتان شاپ</h2>
+        <span id="drawerCount" class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-xs font-bold text-orange-300">0 آیتم</span>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        class="rounded-xl border border-white/10 p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+        aria-label="بستن سبد خرید"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 space-y-3 overflow-y-auto px-5 py-4"></div>
+
+    <div class="space-y-3 border-t border-white/10 bg-slate-900/80 px-5 py-4">
+      <div id="drawerCardInfo" class="rounded-2xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-300 space-y-1">
+        <div>کارت: <strong dir="ltr" class="text-white">6219-8615-0085-0242</strong></div>
+        <div><strong class="text-orange-300">𓊑بنام خدامرادی𓊑</strong> | پشتیبانی: <strong class="text-cyan-300">@FF_CAPTAIN</strong></div>
+        <div class="text-rose-400 font-bold">❌شات رسید فراموش نشه❌</div>
+      </div>
+
+      <div class="rounded-2xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200">
+        بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-400">جمع کل:</span>
+        <span id="cartTotalPrice" class="text-lg font-black text-orange-400">0T</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <button
+          id="copyOrderSummaryBtn"
+          type="button"
+          class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/15"
+        >
+          کپی متن سفارش
+        </button>
+        <button
+          id="supportCheckoutBtn"
+          type="button"
+          class="btn-fire flex items-center justify-center rounded-2xl px-4 py-3 text-xs font-black text-slate-950"
+        >
+          پرداخت و ارسال به پشتیبانی
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- User Account Modal -->
+  <div id="accountModal" class="drawer-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl border border-white/15 bg-slate-950 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <h2 class="text-base font-black text-white">حساب کاربری اختصاصی</h2>
+        <button id="closeAccountModal" type="button" class="rounded-xl border border-white/10 p-1.5 text-slate-300 hover:bg-white/10">✕</button>
+      </div>
+
+      <div id="authView" class="mt-4 space-y-4">
+        <div class="flex gap-2">
+          <button id="tabLogin" type="button" class="flex-1 rounded-xl bg-orange-500 py-2 text-xs font-black text-slate-950">ورود</button>
+          <button id="tabRegister" type="button" class="flex-1 rounded-xl border border-white/10 bg-slate-900 py-2 text-xs font-bold text-slate-300">ثبت‌نام</button>
+        </div>
+
+        <form id="authForm" class="space-y-3">
+          <input id="authUsername" type="text" required placeholder="نام کاربری یا شماره موبایل" class="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2.5 text-sm text-white outline-none focus:border-orange-400" />
+          <input id="authPassword" type="password" required placeholder="رمز عبور" class="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2.5 text-sm text-white outline-none focus:border-orange-400" />
+          <input id="authUid" type="text" inputmode="numeric" placeholder="UID اکانت فری فایر (اختیاری)" class="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2.5 text-sm text-white outline-none focus:border-orange-400" />
+          <button id="authSubmitBtn" type="submit" class="btn-fire w-full rounded-xl py-3 text-sm font-black text-slate-950">ورود به حساب</button>
+        </form>
+      </div>
+
+      <div id="profileView" class="mt-4 hidden space-y-4">
+        <div class="flex items-center justify-between rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-4">
+          <div>
+            <div class="text-xs text-emerald-300">وارد شده با حساب:</div>
+            <div id="profileUsername" class="text-base font-black text-white"></div>
+            <div id="profileUid" class="text-xs text-slate-300 mt-0.5"></div>
+          </div>
+          <button id="logoutBtn" type="button" class="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2 text-xs font-bold text-rose-200 hover:bg-rose-500/25">خروج</button>
+        </div>
+
+        <div>
+          <h3 class="mb-2 text-sm font-black text-white">سوابق سفارش‌های من</h3>
+          <div id="userOrdersList" class="max-h-60 space-y-2 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminModal" class="drawer-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-white/15 bg-slate-950 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div>
+          <h2 class="text-base font-black text-white sm:text-lg">پنل مدیریت کاپیتان شاپ</h2>
+          <p class="text-xs text-slate-400">مدیریت کاربران، سفارش‌ها، کارت بانکی و افزودن/ویرایش محصولات</p>
+        </div>
+        <button id="closeAdminModal" type="button" class="rounded-xl border border-white/10 p-1.5 text-slate-300 hover:bg-white/10">✕</button>
+      </div>
+
+      <div id="adminLoginView" class="mt-6 mx-auto w-full max-w-sm space-y-3">
+        <p class="text-xs text-slate-300 text-center">رمز عبور ادمین را وارد کنید:</p>
+        <form id="adminLoginForm" class="space-y-3">
+          <input id="adminPassInput" type="password" required placeholder="رمز ادمین" class="w-full rounded-xl border border-white/15 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-purple-400" />
+          <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 py-3 text-sm font-black text-white">ورود به پنل ادمین</button>
+        </form>
+      </div>
+
+      <div id="adminDashboardView" class="mt-4 hidden flex-1 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">تعداد کاربران</div>
+            <div id="statUsers" class="mt-1 text-2xl font-black text-cyan-300">0</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">تعداد سفارش‌ها</div>
+            <div id="statOrders" class="mt-1 text-2xl font-black text-orange-400">0</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slate-900 p-4">
+            <div class="text-xs text-slate-400">مجموع فروش (T)</div>
+            <div id="statRevenue" class="mt-1 text-2xl font-black text-emerald-400">0T</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-admin-tab="orders" type="button" class="admin-tab rounded-xl bg-purple-500 px-4 py-2 text-xs font-black text-white">سفارش‌ها</button>
+          <button data-admin-tab="users" type="button" class="admin-tab rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300">کاربران</button>
+          <button data-admin-tab="products" type="button" class="admin-tab rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300">مدیریت محصولات</button>
+          <button data-admin-tab="card" type="button" class="admin-tab rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300">تغییر کارت بانکی</button>
+        </div>
+
+        <div id="adminTabOrders" class="space-y-2.5"></div>
+        <div id="adminTabUsers" class="hidden space-y-2.5"></div>
+        <div id="adminTabProducts" class="hidden space-y-4">
+          <form id="addProductForm" class="rounded-2xl border border-emerald-400/25 bg-emerald-500/5 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-black text-emerald-300">افزودن محصول جدید</h3>
+              <button id="restoreDefaultProductsBtn" type="button" class="rounded-lg border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-[11px] font-bold text-amber-200 hover:bg-amber-500/25">
+                بازگردانی قیمت‌های پیش‌فرض
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <input
+                id="newProdName"
+                type="text"
+                required
+                placeholder="نام محصول (مثلاً 520 💎 یا آفر ویژه)"
+                class="rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+              />
+              <select
+                id="newProdCategory"
+                class="rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white outline-none focus:border-emerald-400"
+              >
+                <option value="gems">جم معمولی</option>
+                <option value="levelup">Level Up</option>
+                <option value="membership">هفتگی و ماهانه</option>
+              </select>
+              <input
+                id="newProdPrice"
+                type="number"
+                required
+                min="1"
+                placeholder="قیمت (T) - مثلاً 500"
+                class="rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+              />
+              <input
+                id="newProdTag"
+                type="text"
+                placeholder="برچسب بالا (اختیاری - پیش‌فرض: جدید)"
+                class="rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+              />
+              <input
+                id="newProdBadge"
+                type="text"
+                placeholder="نشان گوشه (اختیاری - مثلاً 520 💎)"
+                class="rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+              />
+              <button
+                type="submit"
+                class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-4 py-2.5 text-xs font-black text-slate-950 transition hover:brightness-110"
+              >
+                + افزودن محصول به فروشگاه
+              </button>
+            </div>
+          </form>
+
+          <div id="adminProductsList" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        </div>
+
+        <div id="adminTabCard" class="hidden space-y-4">
+          <form id="cardSettingsForm" class="rounded-2xl border border-cyan-400/25 bg-cyan-500/5 p-5 space-y-4 max-w-xl">
+            <h3 class="text-sm font-black text-cyan-300">تغییر شماره کارت و نام صاحب حساب</h3>
+            <div class="space-y-3">
+              <div>
+                <label for="cardNumberInput" class="block text-xs text-slate-300 mb-1">شماره کارت (۱۶ رقم)</label>
+                <input
+                  id="cardNumberInput"
+                  type="text"
+                  required
+                  dir="ltr"
+                  placeholder="6219861500850242"
+                  class="w-full rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
+                />
+              </div>
+              <div>
+                <label for="cardHolderInput" class="block text-xs text-slate-300 mb-1">نام صاحب کارت</label>
+                <input
+                  id="cardHolderInput"
+                  type="text"
+                  required
+                  placeholder="𓊑بنام خدامرادی𓊑"
+                  class="w-full rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400"
+                />
+              </div>
+              <button
+                type="submit"
+                class="rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-5 py-2.5 text-xs font-black text-slate-950 transition hover:brightness-110"
+              >
+                ذخیره کارت جدید
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_NAME = 'کاپیتان شاپ';
+    const SUPPORT_ID = 'FF_CAPTAIN';
+    const SOROUSH_URL = `https://splus.ir/${SUPPORT_ID}`;
+    const DEFAULT_CARD_NUMBER = '6219861500850242';
+    const DEFAULT_CARD_HOLDER = '𓊑بنام خدامرادی𓊑';
+    const RECEIPT_NOTE = '❌شات رسید فراموش نشه❌';
+    const ADMIN_PASS = 'netkapiir2332';
+    const HELPER_NOTE = 'بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.';
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'lvl-6', name: 'Level Up - Level 6', category: 'levelup', price: 105, tag: 'لول‌آپ', badge: 'LVL 6' },
+      { id: 'lvl-10', name: 'Level Up - Level 10', category: 'levelup', price: 170, tag: 'لول‌آپ', badge: 'LVL 10' },
+      { id: 'lvl-15', name: 'Level Up - Level 15', category: 'levelup', price: 170, tag: 'لول‌آپ', badge: 'LVL 15' },
+      { id: 'lvl-20', name: 'Level Up - Level 20', category: 'levelup', price: 170, tag: 'لول‌آپ', badge: 'LVL 20' },
+      { id: 'lvl-25', name: 'Level Up - Level 25', category: 'levelup', price: 170, tag: 'لول‌آپ', badge: 'LVL 25' },
+      { id: 'lvl-30', name: 'Level Up - Level 30', category: 'levelup', price: 295, tag: 'ویژه', badge: 'LVL 30' },
+      { id: 'gem-110', name: '110 💎', category: 'gems', price: 290, tag: 'اقتصادی', badge: '110 💎' },
+      { id: 'gem-231', name: '231 💎', category: 'gems', price: 570, tag: 'پرفروش', badge: '231 💎' },
+      { id: 'gem-583', name: '583 💎', category: 'gems', price: 1478, tag: 'محبوب', badge: '583 💎' },
+      { id: 'gem-1188', name: '1188 💎', category: 'gems', price: 2956, tag: 'ویژه', badge: '1,188 💎' },
+      { id: 'gem-2420', name: '2420 💎', category: 'gems', price: 5866, tag: 'حرفه‌ای', badge: '2,420 💎' },
+      { id: 'weekly', name: 'هفتگی با آیدی', category: 'membership', price: 600, tag: 'به‌صرفه', badge: 'Weekly' },
+      { id: 'monthly', name: 'ماهانه با آیدی', category: 'membership', price: 2973, tag: 'VIP', badge: 'Monthly' },
+    ];
+
+    const STORAGE_KEYS = {
+      users: 'captain_shop_users_v1',
+      currentUser: 'captain_shop_current_user_v1',
+      orders: 'captain_shop_orders_v1',
+      products: 'captain_shop_products_v2',
+      guestCart: 'captain_shop_guest_cart_v1',
+      guestUid: 'captain_shop_guest_uid_v1',
+      cardInfo: 'captain_shop_card_info_v1',
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function mergeWithDefaultProducts(stored) {
+      if (!Array.isArray(stored) || stored.length === 0) {
+        return DEFAULT_PRODUCTS.map((p) => ({ ...p }));
+      }
+      const storedById = new Map(stored.map((p) => [p.id, p]));
+      const merged = DEFAULT_PRODUCTS.map((def) => {
+        const found = storedById.get(def.id);
+        return found ? { ...def, ...found } : { ...def };
+      });
+      const customProducts = stored.filter((p) => !DEFAULT_PRODUCTS.some((d) => d.id === p.id));
+      return [...merged, ...customProducts];
+    }
+
+    let products = mergeWithDefaultProducts(loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS));
+    saveJSON(STORAGE_KEYS.products, products);
+
+    let users = loadJSON(STORAGE_KEYS.users, {});
+    let currentUser = localStorage.getItem(STORAGE_KEYS.currentUser) || '';
+    let orders = loadJSON(STORAGE_KEYS.orders, []);
+    let cardInfo = loadJSON(STORAGE_KEYS.cardInfo, {
+      number: DEFAULT_CARD_NUMBER,
+      holder: DEFAULT_CARD_HOLDER,
+    });
+    let activeCategory = 'all';
+    let authMode = 'login';
+    let adminUnlocked = false;
+
+    const formatT = (amount) => `${Number(amount || 0).toLocaleString('en-US').replace(/,/g, '.')}T`;
+
+    function formatCardNumber(num) {
+      const digits = String(num || '').replace(/\D/g, '');
+      return digits.replace(/(\d{4})(?=\d)/g, '$1-') || DEFAULT_CARD_NUMBER;
+    }
+
+    function renderCardInfo() {
+      const formatted = formatCardNumber(cardInfo.number);
+      const holder = cardInfo.holder || DEFAULT_CARD_HOLDER;
+
+      const heroEl = document.getElementById('heroCardDisplay');
+      if (heroEl) heroEl.textContent = `${formatted} (${holder})`;
+
+      const supportEl = document.getElementById('supportCardInfo');
+      if (supportEl) {
+        supportEl.innerHTML = `شماره کارت: <strong dir="ltr" class="text-white">${formatted}</strong> — <strong class="text-orange-300">${holder}</strong> — آیدی پشتیبانی: <strong class="text-cyan-300">@${SUPPORT_ID}</strong>`;
+      }
+
+      const drawerEl = document.getElementById('drawerCardInfo');
+      if (drawerEl) {
+        drawerEl.innerHTML = `
+          <div>کارت: <strong dir="ltr" class="text-white">${formatted}</strong></div>
+          <div><strong class="text-orange-300">${holder}</strong> | پشتیبانی: <strong class="text-cyan-300">@${SUPPORT_ID}</strong></div>
+          <div class="text-rose-400 font-bold">${RECEIPT_NOTE}</div>
+        `;
+      }
+
+      const copyBtn = document.getElementById('copyCardBtn');
+      if (copyBtn) copyBtn.textContent = `کپی شماره کارت (${holder})`;
+
+      const numInput = document.getElementById('cardNumberInput');
+      const holderInput = document.getElementById('cardHolderInput');
+      if (numInput) numInput.value = cardInfo.number;
+      if (holderInput) holderInput.value = holder;
+    }
+
+    function getCart() {
+      if (currentUser && users[currentUser]) {
+        return users[currentUser].cart || [];
+      }
+      return loadJSON(STORAGE_KEYS.guestCart, []);
+    }
+
+    function setCart(newCart) {
+      if (currentUser && users[currentUser]) {
+        users[currentUser].cart = newCart;
+        saveJSON(STORAGE_KEYS.users, users);
+      } else {
+        saveJSON(STORAGE_KEYS.guestCart, newCart);
+      }
+    }
+
+    function getUid() {
+      if (currentUser && users[currentUser]) {
+        return users[currentUser].uid || '';
+      }
+      return localStorage.getItem(STORAGE_KEYS.guestUid) || '';
+    }
+
+    function setUid(uid) {
+      if (currentUser && users[currentUser]) {
+        users[currentUser].uid = uid;
+        saveJSON(STORAGE_KEYS.users, users);
+      } else {
+        localStorage.setItem(STORAGE_KEYS.guestUid, uid);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function syncHeaderUserState() {
+      const btnLabel = document.getElementById('accountBtnLabel');
+      const banner = document.getElementById('activeUserBanner');
+      const uidInput = document.getElementById('playerUidInput');
+      const uidStatus = document.getElementById('uidStatus');
+      const uid = getUid();
+
+      uidInput.value = uid;
+      if (uid) {
+        uidStatus.textContent = `UID ثبت شد: ${uid}`;
+        uidStatus.classList.remove('hidden');
+      } else {
+        uidStatus.classList.add('hidden');
+      }
+
+      if (currentUser && users[currentUser]) {
+        btnLabel.textContent = `حساب: ${currentUser}`;
+        banner.textContent = `حساب فعال: ${currentUser}`;
+      } else {
+        btnLabel.textContent = 'حساب کاربری';
+        banner.textContent = 'حالت مهمان (برای ذخیره دائمی وارد شوید)';
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = activeCategory === 'all'
+        ? products
+        : products.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map((product) => `
+        <article class="glass-card flex flex-col justify-between rounded-3xl p-5">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 text-[11px] font-bold text-orange-300">
+                ${product.tag}
+              </span>
+              <span class="rounded-xl bg-white/5 px-2.5 py-1 text-xs font-extrabold text-cyan-300">
+                ${product.badge}
+              </span>
+            </div>
+
+            <div class="mb-4 flex h-24 items-center justify-center rounded-2xl border border-white/5 bg-gradient-to-br from-orange-500/15 via-slate-900 to-cyan-500/10">
+              <svg class="h-11 w-11 text-orange-400 drop-shadow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L3.5 9.2 12 22l8.5-12.8L12 2zm0 3.2l4.8 4H7.2L12 5.2zM6.4 11.2h11.2L12 19l-5.6-7.8z"/>
+              </svg>
+            </div>
+
+            <h3 class="text-base font-black text-white">${product.name}</h3>
+            <p class="mt-1 text-sm font-extrabold text-orange-400">${formatT(product.price)}</p>
+          </div>
+
+          <div class="mt-5 space-y-2.5">
+            <button
+              type="button"
+              data-add-id="${product.id}"
+              class="btn-fire w-full rounded-2xl px-4 py-3 text-sm font-black text-slate-950"
+            >
+              افزودن به سبد
+            </button>
+            <p class="rounded-xl border border-amber-400/20 bg-amber-500/5 px-3 py-2 text-center text-[11px] leading-relaxed text-amber-200/90">
+              ${HELPER_NOTE}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const drawerCount = document.getElementById('drawerCount');
+      const totalEl = document.getElementById('cartTotalPrice');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = new Intl.NumberFormat('fa-IR').format(totalCount);
+      drawerCount.textContent = `${new Intl.NumberFormat('fa-IR').format(totalCount)} آیتم`;
+      totalEl.textContent = formatT(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 p-6 text-center">
+            <p class="text-sm font-bold text-slate-300">سبد خرید شما خالی است</p>
+            <p class="mt-1 text-xs text-slate-500">یک پکیج جم انتخاب کنید تا به سبد اضافه شود.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/90 p-3.5">
+          <div class="min-w-0">
+            <h4 class="truncate text-sm font-bold text-white">${item.name}</h4>
+            <p class="text-xs text-orange-400">${formatT(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-qty="${item.id}" data-delta="-1" class="h-8 w-8 rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-white hover:bg-white/15">-</button>
+            <span class="w-6 text-center text-xs font-extrabold text-white">${new Intl.NumberFormat('fa-IR').format(item.qty)}</span>
+            <button type="button" data-qty="${item.id}" data-delta="1" class="h-8 w-8 rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-white hover:bg-white/15">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('-translate-x-full');
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        return;
+      }
+      fallbackCopy(text, successMsg);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (_) {
+        showToast('امکان کپی خودکار وجود ندارد.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function buildOrderSummary(cart) {
+      const uid = getUid() || 'وارد نشده';
+      const lines = cart.map((i) => `- ${i.name} × ${i.qty} (${formatT(i.price * i.qty)})`);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      return [
+        `سفارش ${SHOP_NAME}:`,
+        `کاربر: ${currentUser || 'مهمان'}`,
+        `UID: ${uid}`,
+        ...lines,
+        `جمع کل: ${formatT(total)}`,
+        `کارت: ${formatCardNumber(cardInfo.number)}`,
+        `${cardInfo.holder}`,
+        `${RECEIPT_NOTE}`,
+        `پشتیبانی: @${SUPPORT_ID}`,
+      ].join('\n');
+    }
+
+    function openAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const isLoggedIn = Boolean(currentUser && users[currentUser]);
+      document.getElementById('authView').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('profileView').classList.toggle('hidden', !isLoggedIn);
+      if (isLoggedIn) {
+        document.getElementById('profileUsername').textContent = currentUser;
+        document.getElementById('profileUid').textContent = `UID: ${users[currentUser].uid || 'ثبت نشده'}`;
+        const myOrders = orders.filter((o) => o.user === currentUser);
+        const listEl = document.getElementById('userOrdersList');
+        listEl.innerHTML = myOrders.length
+          ? myOrders.map((o) => `
+              <div class="rounded-xl border border-white/10 bg-slate-900 p-3 text-xs">
+                <div class="flex justify-between font-bold text-white">
+                  <span>#${o.id}</span>
+                  <span class="text-orange-400">${formatT(o.total)}</span>
+                </div>
+                <div class="text-slate-400 mt-1">وضعیت: ${o.status} | UID: ${o.uid || '-'}</div>
+              </div>
+            `).join('')
+          : '<div class="rounded-xl border border-dashed border-white/10 p-4 text-center text-xs text-slate-500">هنوز سفارشی ثبت نکرده‌اید.</div>';
+      }
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('statUsers').textContent = Object.keys(users).length;
+      document.getElementById('statOrders').textContent = orders.length;
+      const revenue = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById('statRevenue').textContent = formatT(revenue);
+
+      const ordersEl = document.getElementById('adminTabOrders');
+      ordersEl.innerHTML = orders.length
+        ? orders.map((o) => `
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900 p-4 text-xs">
+              <div>
+                <div class="font-black text-white">#${o.id} — کاربر: <span class="text-cyan-300">${o.user}</span></div>
+                <div class="text-slate-400 mt-1">UID: ${o.uid || '-'} | جمع: <strong class="text-orange-400">${formatT(o.total)}</strong></div>
+                <div class="text-slate-500 mt-0.5">${o.items.map((i) => `${i.name}×${i.qty}`).join('، ')}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <select data-order-status="${o.id}" class="rounded-lg border border-white/15 bg-slate-950 px-2.5 py-1.5 text-xs text-white">
+                  <option value="در انتظار واریز" ${o.status === 'در انتظار واریز' ? 'selected' : ''}>در انتظار واریز</option>
+                  <option value="تایید و انجام شد" ${o.status === 'تایید و انجام شد' ? 'selected' : ''}>تایید و انجام شد</option>
+                  <option value="لغو شده" ${o.status === 'لغو شده' ? 'selected' : ''}>لغو شده</option>
+                </select>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-slate-400">سفارشی ثبت نشده است.</div>';
+
+      const usersEl = document.getElementById('adminTabUsers');
+      const userEntries = Object.entries(users);
+      usersEl.innerHTML = userEntries.length
+        ? userEntries.map(([uname, u]) => `
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-900 p-4 text-xs">
+              <div>
+                <div class="font-black text-white">${uname}</div>
+                <div class="text-slate-400 mt-0.5">UID: ${u.uid || '-'} | آیتم سبد: ${(u.cart || []).reduce((s, i) => s + i.qty, 0)}</div>
+              </div>
+              <span class="rounded-lg bg-cyan-500/15 px-2.5 py-1 text-cyan-300 font-bold">فعال</span>
+            </div>
+          `).join('')
+        : '<div class="rounded-2xl border border-dashed border-white/10 p-6 text-center text-xs text-slate-400">کاربری ثبت‌نام نکرده است.</div>';
+
+      const productsListEl = document.getElementById('adminProductsList');
+      productsListEl.innerHTML = products.map((p) => `
+        <div class="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 text-xs">
+          <div class="min-w-0">
+            <div class="truncate font-bold text-white">${p.name}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${p.tag} • ${p.badge}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="number" data-price-id="${p.id}" value="${p.price}" class="w-20 rounded-lg border border-white/15 bg-slate-950 px-2 py-1.5 text-white" />
+            <button type="button" data-save-price="${p.id}" class="rounded-lg bg-emerald-500 px-2.5 py-1.5 font-black text-slate-950 hover:brightness-110">ذخیره</button>
+            <button type="button" data-delete-product="${p.id}" class="rounded-lg border border-rose-400/30 bg-rose-500/15 px-2.5 py-1.5 font-bold text-rose-300 hover:bg-rose-500/25">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderCardInfo();
+    }
+
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-id]');
+      if (addBtn) {
+        const product = products.find((p) => p.id === addBtn.dataset.addId);
+        if (!product) return;
+        const cart = getCart();
+        const existing = cart.find((item) => item.id === product.id);
+        if (existing) existing.qty += 1;
+        else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+        setCart(cart);
+        renderCart();
+        showToast(`${product.name} به سبد اضافه شد.`);
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty]');
+      if (qtyBtn) {
+        const id = qtyBtn.dataset.qty;
+        const delta = Number(qtyBtn.dataset.delta);
+        let cart = getCart();
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+        setCart(cart);
+        renderCart();
+        return;
+      }
+
+      const catBtn = e.target.closest('.category-btn');
+      if (catBtn) {
+        activeCategory = catBtn.dataset.category;
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          const active = btn.dataset.category === activeCategory;
+          btn.className = active
+            ? 'category-btn rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-slate-950 sm:text-sm'
+            : 'category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm';
+        });
+        renderProducts();
+        return;
+      }
+
+      if (e.target.closest('[data-action="copy-card"]')) {
+        copyText(cardInfo.number, `شماره کارت (${cardInfo.holder}) کپی شد.`);
+        return;
+      }
+
+      const adminTabBtn = e.target.closest('.admin-tab');
+      if (adminTabBtn) {
+        const tab = adminTabBtn.dataset.adminTab;
+        document.querySelectorAll('.admin-tab').forEach((b) => {
+          b.className = b.dataset.adminTab === tab
+            ? 'admin-tab rounded-xl bg-purple-500 px-4 py-2 text-xs font-black text-white'
+            : 'admin-tab rounded-xl border border-white/10 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300';
+        });
+        document.getElementById('adminTabOrders').classList.toggle('hidden', tab !== 'orders');
+        document.getElementById('adminTabUsers').classList.toggle('hidden', tab !== 'users');
+        document.getElementById('adminTabProducts').classList.toggle('hidden', tab !== 'products');
+        document.getElementById('adminTabCard').classList.toggle('hidden', tab !== 'card');
+        return;
+      }
+
+      const savePriceBtn = e.target.closest('[data-save-price]');
+      if (savePriceBtn) {
+        const id = savePriceBtn.dataset.savePrice;
+        const input = document.querySelector(`[data-price-id="${id}"]`);
+        const newPrice = Number(input && input.value);
+        if (!newPrice || newPrice <= 0) return;
+        products = products.map((p) => (p.id === id ? { ...p, price: newPrice } : p));
+        saveJSON(STORAGE_KEYS.products, products);
+        renderProducts();
+        showToast('قیمت پکیج به‌روزرسانی شد.');
+        return;
+      }
+
+      const deleteProdBtn = e.target.closest('[data-delete-product]');
+      if (deleteProdBtn) {
+        const id = deleteProdBtn.dataset.deleteProduct;
+        const target = products.find((p) => p.id === id);
+        if (!target) return;
+        products = products.filter((p) => p.id !== id);
+        saveJSON(STORAGE_KEYS.products, products);
+        renderProducts();
+        renderAdminDashboard();
+        showToast(`محصول «${target.name}» حذف شد.`);
+      }
+    });
+
+    document.getElementById('restoreDefaultProductsBtn').addEventListener('click', () => {
+      products = DEFAULT_PRODUCTS.map((p) => ({ ...p }));
+      saveJSON(STORAGE_KEYS.products, products);
+      renderProducts();
+      renderAdminDashboard();
+      showToast('همه قیمت‌ها و پکیج‌های پیش‌فرض بازگردانی شدند.');
+    });
+
+    document.getElementById('cardSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawNumber = document.getElementById('cardNumberInput').value.replace(/\D/g, '');
+      const holder = document.getElementById('cardHolderInput').value.trim();
+      if (!rawNumber || !holder) {
+        showToast('شماره کارت و نام صاحب کارت را وارد کنید.');
+        return;
+      }
+      cardInfo = { number: rawNumber, holder };
+      saveJSON(STORAGE_KEYS.cardInfo, cardInfo);
+      renderCardInfo();
+      showToast('شماره کارت و نام صاحب حساب ذخیره شد.');
+    });
+
+    document.getElementById('addProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newProdName').value.trim();
+      const category = document.getElementById('newProdCategory').value;
+      const price = Number(document.getElementById('newProdPrice').value);
+      const tag = document.getElementById('newProdTag').value.trim() || 'جدید';
+      const badge = document.getElementById('newProdBadge').value.trim() || name;
+
+      if (!name || !price || price <= 0) {
+        showToast('لطفاً نام و قیمت معتبر وارد کنید.');
+        return;
+      }
+
+      const newProduct = {
+        id: `prod-${Date.now()}`,
+        name,
+        category,
+        price,
+        tag,
+        badge,
+      };
+
+      products.push(newProduct);
+      saveJSON(STORAGE_KEYS.products, products);
+      e.target.reset();
+      renderProducts();
+      renderAdminDashboard();
+      showToast('محصول جدید به فروشگاه اضافه شد.');
+    });
+
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-order-status]');
+      if (!sel) return;
+      const orderId = sel.dataset.orderStatus;
+      orders = orders.map((o) => (o.id === orderId ? { ...o, status: sel.value } : o));
+      saveJSON(STORAGE_KEYS.orders, orders);
+      showToast('وضعیت سفارش تغییر کرد.');
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+    document.getElementById('saveUidBtn').addEventListener('click', () => {
+      const val = document.getElementById('playerUidInput').value.trim();
+      setUid(val);
+      syncHeaderUserState();
+      showToast(val ? 'شناسه کاربری (UID) ذخیره شد.' : 'UID پاک شد.');
+    });
+
+    document.getElementById('copyOrderSummaryBtn').addEventListener('click', () => {
+      const cart = getCart();
+      if (cart.length === 0) {
+        showToast('سبد خرید خالی است.');
+        return;
+      }
+      copyText(buildOrderSummary(cart), 'متن سفارش کپی شد.');
+    });
+
+    document.getElementById('supportCheckoutBtn').addEventListener('click', () => {
+      const cart = getCart();
+      if (cart.length === 0) {
+        showToast('سبد خرید خالی است.');
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const orderObj = {
+        id: String(Date.now()).slice(-6),
+        user: currentUser || 'مهمان',
+        uid: getUid() || '-',
+        items: cart,
+        total,
+        status: 'در انتظار واریز',
+        createdAt: new Date().toISOString(),
+      };
+      orders.unshift(orderObj);
+      saveJSON(STORAGE_KEYS.orders, orders);
+
+      copyText(buildOrderSummary(cart), 'سفارش ثبت و کپی شد؛ در حال باز کردن سروش پلاس...');
+      window.open(SOROUSH_URL, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('accountBtn').addEventListener('click', openAccountModal);
+    document.getElementById('closeAccountModal').addEventListener('click', () => {
+      document.getElementById('accountModal').classList.add('hidden');
+      document.getElementById('accountModal').classList.remove('flex');
+    });
+
+    document.getElementById('tabLogin').addEventListener('click', () => {
+      authMode = 'login';
+      document.getElementById('tabLogin').className = 'flex-1 rounded-xl bg-orange-500 py-2 text-xs font-black text-slate-950';
+      document.getElementById('tabRegister').className = 'flex-1 rounded-xl border border-white/10 bg-slate-900 py-2 text-xs font-bold text-slate-300';
+      document.getElementById('authSubmitBtn').textContent = 'ورود به حساب';
+    });
+
+    document.getElementById('tabRegister').addEventListener('click', () => {
+      authMode = 'register';
+      document.getElementById('tabRegister').className = 'flex-1 rounded-xl bg-orange-500 py-2 text-xs font-black text-slate-950';
+      document.getElementById('tabLogin').className = 'flex-1 rounded-xl border border-white/10 bg-slate-900 py-2 text-xs font-bold text-slate-300';
+      document.getElementById('authSubmitBtn').textContent = 'ساخت حساب جدید';
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const uname = document.getElementById('authUsername').value.trim();
+      const pass = document.getElementById('authPassword').value;
+      const uid = document.getElementById('authUid').value.trim();
+      if (!uname || !pass) return;
+
+      if (authMode === 'register') {
+        if (users[uname]) {
+          showToast('این نام کاربری قبلاً ثبت شده است.');
+          return;
+        }
+        users[uname] = {
+          password: pass,
+          uid: uid || '',
+          cart: loadJSON(STORAGE_KEYS.guestCart, []),
+        };
+        saveJSON(STORAGE_KEYS.users, users);
+        currentUser = uname;
+        localStorage.setItem(STORAGE_KEYS.currentUser, currentUser);
+        showToast('حساب کاربری شما ساخته شد.');
+      } else {
+        if (!users[uname] || users[uname].password !== pass) {
+          showToast('نام کاربری یا رمز عبور اشتباه است.');
+          return;
+        }
+        if (uid) users[uname].uid = uid;
+        saveJSON(STORAGE_KEYS.users, users);
+        currentUser = uname;
+        localStorage.setItem(STORAGE_KEYS.currentUser, currentUser);
+        showToast(`خوش آمدید، ${uname}`);
+      }
+
+      syncHeaderUserState();
+      renderCart();
+      openAccountModal();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentUser = '';
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
+      syncHeaderUserState();
+      renderCart();
+      openAccountModal();
+      showToast('از حساب خارج شدید.');
+    });
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('adminLoginView').classList.toggle('hidden', adminUnlocked);
+      document.getElementById('adminDashboardView').classList.toggle('hidden', !adminUnlocked);
+      if (adminUnlocked) renderAdminDashboard();
+    });
+
+    document.getElementById('closeAdminModal').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('flex');
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputPass = document.getElementById('adminPassInput').value;
+      if (inputPass !== ADMIN_PASS) {
+        showToast('رمز ادمین اشتباه است.');
+        return;
+      }
+      adminUnlocked = true;
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      renderAdminDashboard();
+      showToast('وارد پنل ادمین شدید.');
+    });
+
+    renderCardInfo();
+    syncHeaderUserState();
+    renderProducts();
+    renderCart();
+  </script>
+
+  <script>
+    window.addEventListener('error', function(ev) {
+      var grid = document.getElementById('productsGrid');
+      if (grid && !grid.innerHTML.trim()) {
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-xs text-rose-200">خطای جاوااسکریپت: ' + (ev.message || '') + '</div>';
+      }
+    });
+  </script>
+
+</body>
+</html>
